@@ -5,8 +5,9 @@ import { RouterLink } from '@angular/router';
 
 import { SessionJourney } from '../../charts/session-journey/session-journey';
 import { formatSeconds } from '../../core/format';
+import { deviceName, sessionDevice } from '../../core/devices';
 import { furnitureName } from '../../core/furniture';
-import { sessionOutcome } from '../../core/sessions';
+import { ATTEMPT_LABELS, sessionOutcome } from '../../core/sessions';
 import { StatsApi } from '../../core/stats-api';
 import { OutcomeBadge } from '../sessions/outcome-badge';
 
@@ -30,6 +31,8 @@ export class SessionDetailPage {
   protected readonly outcome = sessionOutcome;
   protected readonly furnitureName = furnitureName;
   protected readonly formatSeconds = formatSeconds;
+  protected readonly attemptLabels = ATTEMPT_LABELS;
+  protected readonly device = (context: Parameters<typeof sessionDevice>[0]) => deviceName(sessionDevice(context));
 
   constructor() {
     effect(() => {

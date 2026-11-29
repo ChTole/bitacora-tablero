@@ -4,6 +4,23 @@ Todos los cambios relevantes de este proyecto se documentan en este archivo.
 
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
+## [0.2.0] - Sin publicar
+
+Visor XR y reinicio del armado. Requiere [Bitácora API](https://github.com/ChTole/bitacora-api) 0.2.0 (contrato del tablero 1.1).
+
+### Agregado
+
+- Opción Visor XR en el filtro de dispositivo.
+- Sección Por dispositivo: finalización, resolución correcta y tiempo de armado de escritorio, móvil y visor, con una advertencia sobre los tiempos.
+- Tarjeta de reinicios y gráfico de resolución correcta con y sin reinicio.
+- Detalle de sesión: dispositivo, tabla de intentos cuando hubo reinicios, y cada reinicio marcado en el recorrido.
+- Columna Dispositivo en la lista de sesiones.
+
+### Cambiado
+
+- El filtro de dispositivo usa `device` en lugar de `mobile`.
+- Los gráficos de comparación por mueble se generalizan para cualquier agrupación, y el de ayuda pasa a ser un gráfico genérico de resolución correcta por grupo.
+
 ## [0.1.0] - 2026-11-24
 
 Primera versión publicada en <https://bitacora-tablero.netlify.app>.
@@ -29,4 +46,5 @@ Primera versión publicada en <https://bitacora-tablero.netlify.app>.
 
 - Textos secundarios con colores sólidos y un contraste de 4,5:1 o más.
 
+[0.2.0]: https://github.com/ChTole/bitacora-tablero/releases/tag/v0.2.0
 [0.1.0]: https://github.com/ChTole/bitacora-tablero/releases/tag/v0.1.0

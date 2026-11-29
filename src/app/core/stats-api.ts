@@ -30,6 +30,8 @@ export class StatsApi {
   summary(simulationId: () => string, filters: () => Filters, groupBy?: () => GroupBy | null) {
     return httpResource<Summary>(() => {
       const group = groupBy?.();
+      // Una agrupación que devuelve null no hace falta: no se pide
+      if (groupBy && !group) return undefined;
       return {
         url: `${BASE}/simulations/${simulationId()}/summary`,
         params: toParams(filters(), group ? { group_by: group } : {}),

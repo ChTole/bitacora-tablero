@@ -4,6 +4,7 @@ import { Title } from '@angular/platform-browser';
 import { Router, RouterLink } from '@angular/router';
 
 import { formatSeconds } from '../../core/format';
+import { deviceName, sessionDevice } from '../../core/devices';
 import { furnitureName } from '../../core/furniture';
 import { sessionOutcome } from '../../core/sessions';
 import { StatsApi } from '../../core/stats-api';
@@ -39,6 +40,7 @@ export class Sessions {
 
   protected readonly outcome = sessionOutcome;
   protected readonly furnitureName = furnitureName;
+  protected readonly device = (context: Parameters<typeof sessionDevice>[0]) => deviceName(sessionDevice(context));
   protected readonly formatSeconds = formatSeconds;
 
   constructor() {

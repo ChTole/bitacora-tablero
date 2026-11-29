@@ -21,7 +21,7 @@
     <h1 class="h2 mb-1">{{ data.alias }}</h1>
     <p class="text-body-secondary mb-4">
       {{ furnitureName(data.context.furniture_id) }} ·
-      {{ data.context.mobile ? 'Móvil' : 'Escritorio' }} ·
+      {{ device(data.context) }} ·
       {{ data.started_at | date: "d/M/yyyy, HH:mm" }}
       @if (data.closed_by === 'server') {
         · Cerrada por inactividad
@@ -40,6 +40,9 @@
           <div class="card h-100 shadow-sm"><div class="card-body">
             <div class="text-body-secondary small">Duración</div>
             <div class="kpi-value">{{ formatSeconds(summary.duration_seconds) }}</div>
+            @if (summary.resets) {
+              <div class="kpi-note">En {{ summary.resets + 1 }} intentos</div>
+            }
           </div></div>
         </div>
         <div class="col-6 col-lg">
@@ -65,6 +68,44 @@
           </div></div>
         </div>
       </div>
+
+      @if (summary.resets && summary.attempts) {
+        <div class="card shadow-sm mb-3">
+          <div class="card-body">
+            <h2 class="h5 card-title">Intentos</h2>
+            <p class="small text-body-secondary">
+              {{ summary.resets === 1 ? 'Reinició el armado una vez' : 'Reinició el armado ' + summary.resets + ' veces' }}.
+              El resultado es el del último intento; la duración, los intentos fallidos y la ayuda suman todos.
+            </p>
+            <div class="table-responsive">
+              <table class="table table-sm align-middle mb-0">
+                <thead>
+                  <tr>
+                    <th scope="col">Intento</th>
+                    <th scope="col">Cierre</th>
+                    <th scope="col">Duración</th>
+                    <th scope="col" class="text-end">Uniones</th>
+                    <th scope="col" class="text-end">Intentos fallidos</th>
+                    <th scope="col" class="text-end">Ayuda</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  @for (attempt of summary.attempts; track $index) {
+                    <tr>
+                      <td>{{ $index + 1 }}</td>
+                      <td>{{ attemptLabels[attempt.outcome] ?? attempt.outcome }}</td>
+                      <td>{{ formatSeconds(attempt.duration_seconds) }}</td>
+                      <td class="text-end">{{ attempt.joints_completed }}</td>
+                      <td class="text-end">{{ attempt.failed_attempts }}</td>
+                      <td class="text-end">{{ attempt.help_requests }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      }
 
       @if (summary.consistent === false) {
         <div class="alert alert-secondary small">

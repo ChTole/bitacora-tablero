@@ -16,6 +16,7 @@ const KINDS: Record<string, { lane: number; series: string; color: string; symbo
   assembly_started: { lane: 0, series: 'Inicio, fin y pausas', color: INK.muted, symbol: 'emptyCircle' },
   assembly_checked: { lane: 0, series: 'Inicio, fin y pausas', color: INK.muted, symbol: 'emptyCircle' },
   assembly_abandoned: { lane: 0, series: 'Inicio, fin y pausas', color: INK.muted, symbol: 'emptyCircle' },
+  assembly_reset: { lane: 0, series: 'Reinicio', color: INK.primary, symbol: 'emptyDiamond' },
   session_paused: { lane: 0, series: 'Inicio, fin y pausas', color: INK.muted, symbol: 'emptyCircle' },
   session_resumed: { lane: 0, series: 'Inicio, fin y pausas', color: INK.muted, symbol: 'emptyCircle' },
   joint_completed: { lane: 1, series: 'Unión', color: SERIES.teal, symbol: 'circle' },
@@ -26,7 +27,7 @@ const KINDS: Record<string, { lane: number; series: string; color: string; symbo
 };
 
 /** Orden fijo de las series en la leyenda, sin importar qué evento aparece primero. */
-const SERIES_ORDER = ['Unión', 'Unión deshecha', 'Intento fallido', 'Ayuda y controles', 'Inicio, fin y pausas'];
+const SERIES_ORDER = ['Unión', 'Unión deshecha', 'Intento fallido', 'Ayuda y controles', 'Inicio, fin y pausas', 'Reinicio'];
 
 /** Segundos desde el primer evento, según el reloj del dispositivo (incluye las pausas). */
 export function secondsFromStart(events: SessionEvent[]): number[] {
@@ -102,7 +103,7 @@ export class SessionJourney {
       },
       series: SERIES_ORDER.filter((name) => bySeries.has(name)).map((name) => {
         const series = bySeries.get(name)!;
-        const hollow = series.symbol === 'emptyCircle';
+        const hollow = series.symbol.startsWith('empty');
         return {
           name,
           type: 'scatter',
@@ -112,6 +113,16 @@ export class SessionJourney {
           symbolSize: 12,
           // Aro de 2 px del color de fondo para separar marcas superpuestas; el círculo vacío usa su propio borde
           itemStyle: hollow ? { borderWidth: 2 } : { borderColor: INK.surface, borderWidth: 2 },
+          // Cada reinicio separa dos intentos: una línea vertical los marca en todos los carriles
+          ...(name === 'Reinicio' && {
+            markLine: {
+              silent: true,
+              symbol: 'none',
+              label: { show: false },
+              lineStyle: { color: INK.primary, type: 'dashed', width: 1 },
+              data: series.data.map((point) => ({ xAxis: (point as { time: number }).time })),
+            },
+          }),
         };
       }),
     };

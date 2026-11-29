@@ -4,7 +4,7 @@ Tablero de métricas de aprendizaje de las simulaciones que registran su telemet
 
 🔗 **Tablero:** [bitacora-tablero.netlify.app](https://bitacora-tablero.netlify.app)
 
-Consume la API de solo lectura de [Bitácora API](https://github.com/ChTole/bitacora-api) (`/stats/v1`), documentada en su [contrato del tablero](https://github.com/ChTole/bitacora-api/blob/main/docs/api-tablero.md). La primera simulación es el [Taller de Ensamblado](https://github.com/ChTole/taller-ensamblado).
+Consume la API de solo lectura de [Bitácora API](https://github.com/ChTole/bitacora-api) (`/stats/v1`), documentada en su [contrato del tablero](https://github.com/ChTole/bitacora-api/blob/main/docs/api-tablero.md). La primera simulación es el [Taller de Ensamblado](https://github.com/ChTole/taller-de-ensamblado), en la web (escritorio y móvil) y en Meta Quest.
 
 ## Estado
 
@@ -17,6 +17,8 @@ Consume la API de solo lectura de [Bitácora API](https://github.com/ChTole/bita
 - [x] Gráficos de dificultades: fallas por motivo y mapa de calor por caja.
 - [x] Sesiones: búsqueda por alias y recorrido de una sesión.
 - [x] Publicación en Netlify.
+- [x] Visor XR: filtro y comparación por dispositivo.
+- [x] Reinicios del armado: métricas generales e intentos de cada sesión.
 
 ## Stack
 
@@ -34,7 +36,7 @@ docker compose -f docker-compose-dev.yml up --build
 
 El tablero queda en `http://127.0.0.1:4200` y se recarga solo al guardar un archivo.
 
-Necesita la API corriendo en `http://127.0.0.1:8000`, desde el repo [bitacora-api](https://github.com/ChTole/bitacora-api). Los dos proyectos se levantan por separado: el navegador es el que llama a la API, así que los contenedores no necesitan comunicarse entre sí.
+Necesita la API corriendo en `http://127.0.0.1:8000`, desde el repo [bitacora-api](https://github.com/ChTole/bitacora-api), en la versión 0.2.0 o posterior. Los dos proyectos se levantan por separado: el navegador es el que llama a la API, así que los contenedores no necesitan comunicarse entre sí.
 
 **Dependencias.** Se instalan desde el contenedor, para que se actualicen a la vez `package.json` y las dependencias del contenedor:
 
@@ -53,9 +55,9 @@ docker compose -f docker-compose-dev.yml exec web npx ng test --watch=false
 | Ruta | Contenido |
 |---|---|
 | `/` | Simulaciones con datos |
-| `/{simulación}` | Tablero: métricas, resumen, evolución, comparación y dificultades |
+| `/{simulación}` | Tablero: métricas, resumen, evolución, comparación por mueble y por dispositivo, y dificultades |
 | `/{simulación}/sesiones?alias=...` | Sesiones cerradas, con búsqueda por alias |
-| `/{simulación}/sesiones/{id}` | Detalle de una sesión, con su recorrido |
+| `/{simulación}/sesiones/{id}` | Detalle de una sesión, con sus intentos y su recorrido |
 
 La búsqueda acepta el alias en la URL, así que una simulación puede enlazar directamente a la sesión que se acaba de terminar, por ejemplo `/taller-ensamblado/sesiones?alias=Tero%20Alegre`.
 

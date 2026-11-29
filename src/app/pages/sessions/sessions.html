@@ -38,6 +38,7 @@
             <tr>
               <th scope="col">Alias</th>
               <th scope="col">Mueble</th>
+              <th scope="col">Dispositivo</th>
               <th scope="col">Inicio</th>
               <th scope="col">Duración</th>
               <th scope="col">Resultado</th>
@@ -50,6 +51,7 @@
               <tr>
                 <td><a [routerLink]="[session.id]" class="fw-bold">{{ session.alias }}</a></td>
                 <td>{{ furnitureName(session.context.furniture_id) }}</td>
+                <td>{{ device(session.context) }}</td>
                 <td class="text-nowrap">{{ session.started_at | date: 'd/M/yyyy, HH:mm' }}</td>
                 <td>{{ formatSeconds(session.summary?.duration_seconds) }}</td>
                 <td><app-outcome-badge [outcome]="outcome(session)" /></td>
@@ -59,7 +61,7 @@
             } @empty {
               @if (!result.isLoading()) {
                 <tr>
-                  <td colspan="7" class="text-body-secondary py-4 text-center">
+                  <td colspan="8" class="text-body-secondary py-4 text-center">
                     @if (alias()) {
                       No hay sesiones cerradas con el alias "{{ alias() }}".
                     } @else {

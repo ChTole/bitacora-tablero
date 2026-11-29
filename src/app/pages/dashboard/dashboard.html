@@ -26,8 +26,9 @@
       <label class="form-label" for="device">Dispositivo</label>
       <select id="device" class="form-select" [value]="device()" (change)="device.set($any($event.target).value)">
         <option value="all">Todos</option>
-        <option value="desktop">Escritorio</option>
-        <option value="mobile">Móvil</option>
+        @for (option of deviceOptions; track option.id) {
+          <option [value]="option.id">{{ option.name }}</option>
+        }
       </select>
     </div>
     <div class="col-sm-6 col-lg-2">
@@ -77,11 +78,18 @@
           <div class="kpi-note">{{ formatSessions(data.metrics.duration_seconds.sessions) }} correctas</div>
         </div></div>
       </div>
-      <div class="col-12 col-lg">
+      <div class="col-6 col-lg">
         <div class="card h-100 shadow-sm"><div class="card-body">
           <div class="text-body-secondary small">Uso de la ayuda</div>
           <div class="kpi-value">{{ formatRate(data.metrics.help.usage_rate) }}</div>
           <div class="kpi-note">Mediana: {{ formatSeconds(data.metrics.help.median_seconds) }}</div>
+        </div></div>
+      </div>
+      <div class="col-6 col-lg">
+        <div class="card h-100 shadow-sm"><div class="card-body">
+          <div class="text-body-secondary small">Reinicios</div>
+          <div class="kpi-value">{{ formatRate(data.metrics.resets.usage_rate) }}</div>
+          <div class="kpi-note">Reiniciaron el armado</div>
         </div></div>
       </div>
     </div>
@@ -113,9 +121,36 @@
         <app-duration-range [groups]="furnitureGroups()" />
       </div>
       <div class="col-lg-6">
-        <app-help-impact [metrics]="data.metrics" />
+        <app-correct-rate-split title="Resolución correcta según el uso de la ayuda" column="Ayuda" [bars]="helpBars(data.metrics)" />
+      </div>
+      <div class="col-lg-6">
+        <app-correct-rate-split title="Resolución correcta según el reinicio" column="Reinicio" [bars]="resetBars(data.metrics)" />
       </div>
     </div>
+
+    <!-- Por dispositivo: solo con el filtro en "Todos" -->
+    @if (device() === 'all') {
+      <h2 class="h4 mt-5 mb-2">Por dispositivo</h2>
+      <p class="text-body-secondary small mb-3">
+        La finalización y la resolución correcta se pueden comparar entre dispositivos. Los tiempos, con cuidado: en el
+        visor se camina y se toman las piezas con la mano, y las tolerancias de encastre son distintas.
+      </p>
+      @if (byDevice.error()) {
+        <div class="alert alert-warning">No se pudo cargar la comparación por dispositivo.</div>
+      }
+      <div class="row g-3" [class.opacity-50]="byDevice.isLoading()">
+        <div class="col-lg-6">
+          <app-furniture-rates [groups]="deviceGroups()" [dimension]="deviceDimension" />
+        </div>
+        <div class="col-lg-6">
+          <app-duration-range
+            [groups]="deviceGroups()"
+            [dimension]="deviceDimension"
+            note="Sesiones correctas. Cada dispositivo tiene su propia forma de interactuar: tomalo como referencia, no como ranking."
+          />
+        </div>
+      </div>
+    }
 
     <!-- Dificultades -->
     <h2 class="h4 mt-5 mb-3">Dificultades</h2>

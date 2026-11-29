@@ -13,6 +13,8 @@ export interface SimulationList {
 
 export interface Filters {
   furniture_id?: string | null;
+  device?: string | null;
+  /** Compatibilidad con la versión 1 del contrato: el tablero filtra con device. */
   mobile?: boolean | null;
   app_version?: string | null;
   from?: string | null;
@@ -46,6 +48,11 @@ export interface Metrics {
     correct_rate_with_help: number | null;
     correct_rate_without_help: number | null;
   };
+  resets: {
+    usage_rate: number | null;
+    correct_rate_with_reset: number | null;
+    correct_rate_without_reset: number | null;
+  };
   inconsistent_sessions: number;
 }
 
@@ -64,7 +71,7 @@ export interface Summary {
   groups?: SummaryGroup[];
 }
 
-export type GroupBy = 'furniture_id' | 'mobile' | 'app_version';
+export type GroupBy = 'furniture_id' | 'device' | 'app_version';
 
 export interface TimelineDay {
   date: string;
@@ -91,7 +98,21 @@ export interface Failures {
   mortises: MortiseFailures[];
 }
 
-/** Resumen de una sesión del Taller (ver docs/metricas.md de bitacora-api). */
+/** Un intento: cada reinicio del armado cierra uno (ver docs/metricas.md de bitacora-api, Reinicios). */
+export interface SessionAttempt {
+  outcome: 'reset' | 'checked' | 'abandoned' | 'none';
+  source: 'client' | 'events';
+  duration_seconds: number | null;
+  joints_completed: number;
+  incorrect_joints: number;
+  failed_attempts: number;
+  help_requests: number;
+}
+
+/**
+ * Resumen de una sesión del Taller (ver docs/metricas.md de bitacora-api). Con reinicios, el
+ * resultado es el del último intento y el esfuerzo es la suma de todos.
+ */
 export interface SessionSummary {
   source: 'client' | 'events';
   outcome: 'checked' | 'abandoned' | 'none';
@@ -110,6 +131,9 @@ export interface SessionSummary {
   help_requests: number;
   help_seconds: number;
   consistent: boolean | null;
+  /** Desde summary_version 2. Sin el campo, la sesión no tuvo reinicios. */
+  resets?: number;
+  attempts?: SessionAttempt[];
 }
 
 export interface SessionItem {
@@ -120,7 +144,7 @@ export interface SessionItem {
   started_at: string;
   finished_at: string | null;
   event_count: number;
-  context: { furniture_id?: string; app_version?: string; mobile?: boolean; joints_total?: number };
+  context: { furniture_id?: string; app_version?: string; device?: string; mobile?: boolean; joints_total?: number };
   summary: SessionSummary | null;
 }
 

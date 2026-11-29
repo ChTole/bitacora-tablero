@@ -13,7 +13,7 @@ El tablero es una aplicación de una sola página: el contenido se carga desde u
 ## API de datos (JSON, sin clave)
 
 - [Simulaciones](https://bitacora-api-i1b6.onrender.com/stats/v1/simulations)
-- [Métricas del Taller](https://bitacora-api-i1b6.onrender.com/stats/v1/simulations/taller-ensamblado/summary): acepta `furniture_id`, `mobile`, `from`, `to` y `group_by`.
+- [Métricas del Taller](https://bitacora-api-i1b6.onrender.com/stats/v1/simulations/taller-ensamblado/summary): acepta `furniture_id`, `device` (`desktop`, `mobile` o `xr`), `from`, `to` y `group_by`.
 - [Contrato de la API del tablero](https://github.com/ChTole/bitacora-api/blob/main/docs/api-tablero.md): todos los endpoints, filtros y definiciones de cada métrica.
 
 La API corre en un plan gratuito: si no se usó recientemente, la primera respuesta puede tardar alrededor de un minuto.

@@ -1,7 +1,7 @@
 <app-chart-card
-  title="Tiempo de armado por mueble"
-  note="Sesiones correctas. La barra va del 25 % al 75 % de los tiempos; la marca es la mediana."
-  [columns]="['Mueble', 'Cuartil 25', 'Mediana', 'Cuartil 75', 'Sesiones']"
+  [title]="'Tiempo de armado por ' + dimension().title"
+  [note]="note() || 'Sesiones correctas. La barra va del 25 % al 75 % de los tiempos; la marca es la mediana.'"
+  [columns]="[dimension().column, 'Cuartil 25', 'Mediana', 'Cuartil 75', 'Sesiones']"
   [rows]="rows()"
 >
   @if (items().length) {

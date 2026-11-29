@@ -19,13 +19,20 @@ import { INK, SERIES } from '../palette';
 })
 export class DurationRange {
   readonly groups = input.required<SummaryGroup[]>();
+  /** Qué agrupan los grupos: el título, la columna de la tabla y el nombre de cada clave. */
+  readonly dimension = input<{ title: string; column: string; name: (key: string) => string }>({
+    title: 'mueble',
+    column: 'Mueble',
+    name: furnitureName,
+  });
+  readonly note = input<string>('');
   protected readonly initOpts = INIT_OPTS;
 
-  /** Solo los muebles con al menos una sesión correcta. */
+  /** Solo los grupos con al menos una sesión correcta. */
   protected readonly items = computed(() =>
     this.groups()
       .filter((group) => group.metrics.duration_seconds.median !== null)
-      .map((group) => ({ name: furnitureName(String(group.key)), ...group.metrics.duration_seconds })),
+      .map((group) => ({ name: this.dimension().name(String(group.key)), ...group.metrics.duration_seconds })),
   );
 
   protected readonly rows = computed(() =>

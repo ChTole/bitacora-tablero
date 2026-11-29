@@ -25,6 +25,7 @@ export const EVENT_NAMES: Record<string, string> = {
   controls_viewed: 'Controles',
   assembly_checked: 'Comprobación',
   assembly_abandoned: 'Abandono',
+  assembly_reset: 'Reinicio',
   session_paused: 'Pausa',
   session_resumed: 'Reanudación',
 };
@@ -38,3 +39,10 @@ export function formatClock(seconds: number): string {
   const total = Math.max(0, Math.round(seconds));
   return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, '0')}`;
 }
+
+export const ATTEMPT_LABELS: Record<string, string> = {
+  reset: 'Reiniciado',
+  checked: 'Comprobado',
+  abandoned: 'Abandonado',
+  none: 'Sin cierre',
+};
