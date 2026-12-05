@@ -4,7 +4,7 @@ Todos los cambios relevantes de este proyecto se documentan en este archivo.
 
 El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el proyecto usa [versionado semántico](https://semver.org/lang/es/).
 
-## [0.2.0] - Sin publicar
+## [0.2.0] - 2026-12-05
 
 Visor XR y reinicio del armado. Requiere [Bitácora API](https://github.com/ChTole/bitacora-api) 0.2.0 (contrato del tablero 1.1).
 
